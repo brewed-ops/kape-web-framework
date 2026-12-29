@@ -24,6 +24,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  // Default dev port lives here, not in the npm script, so `npm run dev -- --port N`
+  // (and tools that pass --port, like dev-server proxies) can still override it.
+  server: { port: 4321 },
   build: {
     // CSP is style-src 'self': no inline <style>. Keep every stylesheet external.
     inlineStylesheets: 'never',
